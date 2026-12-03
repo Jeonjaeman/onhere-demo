@@ -1208,3 +1208,25 @@
     boot();
   }
 })();
+
+/* 헤더: 내릴 때 숨김, 올릴 때 표시. 방향이 바뀐 지점에서 일정 거리 이상 움직였을 때만 바꾼다 */
+(function () {
+  var hd = document.querySelector('header.hd');
+  if (!hd) { return; }
+  var root = document.documentElement;
+  var last = window.pageYOffset, ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset;
+    var hidden = hd.classList.contains('is-hidden');
+    var open = hd.classList.contains('is-open') || root.classList.contains('menu-open');
+    if (y <= 400 || open) { hd.classList.remove('is-hidden'); last = y; }
+    else if (y > last + 6) { hd.classList.add('is-hidden'); last = y; }
+    else if (y < last - 40) { hd.classList.remove('is-hidden'); last = y; }
+    else if (hidden ? y > last : y < last) { last = y; }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  hd.addEventListener('focusin', function () { hd.classList.remove('is-hidden'); last = window.pageYOffset; });
+})();

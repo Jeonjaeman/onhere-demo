@@ -1183,3 +1183,5 @@ input:focus-visible + label .box, input:focus-visible + .box { box-shadow: 0 0 0
 .is-static .process__canvas, .is-static .process__bar { display: none; }
 .is-static .process__still { display: block; height: auto; aspect-ratio: 16 / 9; }
 .is-static .process__steps li { opacity: 1; }
+
+.hd.is-hidden { translate: 0 -100%; }

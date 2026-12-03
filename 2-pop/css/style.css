@@ -1311,3 +1311,5 @@ html.js .cost__box.is-in { opacity: 1; transform: none; transition: opacity .5s,
   .marquee__track, .rv-track { transform: none !important; }
   .rv-row { overflow-x: auto; }
 }
+
+.hd.is-hidden { transform: translateY(-100%); }
