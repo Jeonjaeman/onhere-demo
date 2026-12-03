@@ -78,10 +78,12 @@
       var max = doc.documentElement.scrollHeight - win.innerHeight;
       if (bar) { bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')'; }
       if (hdr) {
-        var down = y > lastY && y > 400;
-        hdr.classList.toggle('is-hide', down);
+        /* 방향이 바뀐 지점(lastY)에서 일정 거리 이상 움직였을 때만 상태를 바꾼다 */
+        if (y <= 400) { hdr.classList.remove('is-hide'); lastY = y; }
+        else if (y > lastY + 6) { hdr.classList.add('is-hide'); lastY = y; }
+        else if (y < lastY - 40) { hdr.classList.remove('is-hide'); lastY = y; }
+        else if (hdr.classList.contains('is-hide') ? y > lastY : y < lastY) { lastY = y; }
       }
-      lastY = y;
       var past = hero ? y > hero.offsetHeight * 0.7 : y > 500;
       if (toTop) { toTop.classList.toggle('is-show', past); }
       if (qbar) { qbar.classList.toggle('is-show', past && !contactIn); }
