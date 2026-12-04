@@ -168,7 +168,7 @@ svg use { pointer-events: none; }
 
 /* Wave divider */
 .wave { position: relative; height: clamp(44px, 6vw, 96px); overflow: hidden; margin: -1px 0; }
-.wave svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; animation: waveX 14s linear infinite; }
+.wave svg { position: absolute; left: 0; bottom: 0; width: 200%; max-width: none; height: 100%; animation: waveX 14s linear infinite; }
 .wave .wave__back { opacity: .45; height: 82%; animation-duration: 22s; animation-direction: reverse; }
 .wave--g2y { background: var(--green); fill: var(--yellow); }
 .wave--y2d { background: var(--yellow); fill: var(--night); }

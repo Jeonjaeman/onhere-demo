@@ -208,7 +208,7 @@ html.js .stat.is-in .stat__ico * { transition: stroke-dashoffset 1.4s var(--ease
 
 /* ===== Wave ===== */
 .wave { height: 80px; overflow: hidden; line-height: 0; margin-bottom: -1px; }
-.wave svg { width: calc(100% + 240px); height: 100%; animation: waveRun 6s linear infinite; }
+.wave svg { width: calc(100% + 240px); max-width: none; height: 100%; animation: waveRun 6s linear infinite; }
 .wave__p { fill: var(--green); }
 @keyframes waveRun { to { transform: translateX(-240px); } }
 
@@ -751,7 +751,7 @@ html.js .contact__form .field.is-in { transition: opacity .6s calc(var(--n, 0) *
 /* ===== Sticky inquiry bar ===== */
 .qbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; background: var(--yellow); color: var(--black); transform: translateY(130%); transition: transform .6s var(--ease); }
 .qbar.is-show { transform: none; }
-.qbar__wave { position: absolute; left: 0; bottom: 100%; width: calc(100% + 120px); height: 22px; fill: var(--yellow); margin-bottom: -1px; }
+.qbar__wave { position: absolute; left: 0; bottom: 100%; width: calc(100% + 120px); max-width: none; height: 22px; fill: var(--yellow); margin-bottom: -1px; }
 .qbar.is-show .qbar__wave { animation: inqWaveDrop 1s var(--ease) both, inqWave 3s 1s linear infinite; }
 @keyframes inqWaveDrop { 0% { transform: translate(0, 100%) scaleY(0); } 60% { transform: translate(-30px, 0) scaleY(1.6); } 100% { transform: translate(-60px, 0) scaleY(1); } }
 @keyframes inqWave { from { transform: translateX(-60px); } to { transform: translateX(-120px); } }
